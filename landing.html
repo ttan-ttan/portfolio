@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TTAN PORTFOLIO - Landing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="audio.js"></script>
+</head>
+
+<body class="landing-body" style="background-image: url('landing.jpg');">
+
+    <div class="landing-content">
+
+        <!-- Title and Start Emblem positioned below half of the page -->
+        <div class="landing-center-title">
+            <div class="landing-title-text">TTAN PORTFOLIO</div>
+            <a href="main.html" class="landing-start-btn" id="press-start-btn" onclick="handlePressStart(event)">PRESS
+                START</a>
+        </div>
+
+        <!-- Split Row Around Red Line with Gap & Left-to-Right Text -->
+        <div class="landing-quotes-container">
+
+            <!-- Left: mom.png stopping before the red line -->
+            <div class="character-dialogue-row left-speaker">
+                <div class="character-portrait-frame">
+                    <img src="mom.png" class="character-portrait-img" alt="Mom">
+                </div>
+                <div class="dialogue-box">
+                    <div class="dialogue-body">
+                        <div class="speaker-label">MOM</div>
+                        <div id="left-text" class="dialogue-text"></div>
+                    </div>
+                    <span class="dialogue-triangle" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <!-- Right: starts after the gap with prof.png on the right -->
+            <div class="character-dialogue-row right-speaker">
+                <div class="dialogue-box">
+                    <div class="dialogue-body">
+                        <div class="speaker-label">PROF. OAK</div>
+                        <div id="right-text" class="dialogue-text"></div>
+                    </div>
+                    <span class="dialogue-triangle" aria-hidden="true"></span>
+                </div>
+                <div class="character-portrait-frame">
+                    <img src="prof.png" class="character-portrait-img" alt="Professor Oak">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const quoteLeft = "When there is a will, there is a way.";
+        const quoteRight = "The way may change, but the will decides the destination.";
+
+        let lIdx = 0;
+        let rIdx = 0;
+        let typingStartedSoundPlayed = false;
+        let typingFinishedSoundPlayed = false;
+
+        function playStartSound() {
+            if (typingStartedSoundPlayed) return;
+            typingStartedSoundPlayed = true;
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playSelect();
+            }
+        }
+
+        function playEndSound() {
+            if (typingFinishedSoundPlayed) return;
+            typingFinishedSoundPlayed = true;
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playEnter();
+            }
+        }
+
+        function handlePressStart(e) {
+            e.preventDefault();
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playEnter();
+                AudioEngine.stopBgm();
+            }
+            setTimeout(() => {
+                window.location.href = "main.html";
+            }, 140);
+        }
+
+        function typeLeft() {
+            const el = document.getElementById("left-text");
+            if (lIdx === 0) {
+                playStartSound();
+            }
+            if (lIdx < quoteLeft.length) {
+                el.textContent += quoteLeft.charAt(lIdx);
+                lIdx++;
+                setTimeout(typeLeft, 45);
+            } else {
+                setTimeout(typeRight, 400);
+            }
+        }
+
+        function typeRight() {
+            const el = document.getElementById("right-text");
+            if (rIdx < quoteRight.length) {
+                el.textContent += quoteRight.charAt(rIdx);
+                rIdx++;
+                setTimeout(typeRight, 45);
+            } else {
+                playEndSound();
+            }
+        }
+
+        window.onload = () => {
+            setTimeout(typeLeft, 500);
+
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playLandingBgm();
+            }
+
+            function unlockBgm() {
+                if (typeof AudioEngine !== "undefined") {
+                    AudioEngine.playLandingBgm();
+                }
+                document.removeEventListener("pointerdown", unlockBgm);
+                document.removeEventListener("keydown", unlockBgm);
+            }
+            document.addEventListener("pointerdown", unlockBgm);
+            document.addEventListener("keydown", unlockBgm);
+        };
+    </script>
+</body>
+
+</html>

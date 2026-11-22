@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DATA BOY - DE Readiness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b111a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            font-family: "JetBrains Mono", "Consolas", "Segoe UI", sans-serif;
+        }
+
+        /* Outer Olive Game Boy Shell */
+        .gb-console-shell {
+            width: 100%;
+            max-width: 980px;
+            background: #8fa328;
+            border: 4px solid #2b3310;
+            border-radius: 20px;
+            padding: 16px 20px 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Top Header Strip */
+        .gb-top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #788a1e;
+            border: 2px solid #2b3310;
+            border-radius: 10px;
+            padding: 8px 14px;
+        }
+
+        .gb-brand-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .gb-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gb-power-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+            border: 1px solid #14532d;
+        }
+
+        .gb-title {
+            font-family: "Press Start 2P", monospace;
+            font-size: 13px;
+            color: #111827;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .gb-subtitle-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .gb-skill-pill {
+            font-size: 11px;
+            font-weight: 700;
+            background: #e6f0c8;
+            color: #1e293b;
+            border: 1.5px solid #2b3310;
+            border-radius: 4px;
+            padding: 2px 7px;
+        }
+
+        .gb-header-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .gb-nav-link {
+            text-decoration: none;
+            font-family: "Press Start 2P", monospace;
+            font-size: 9px;
+            color: #111827;
+            background: #d9e5b2;
+            border: 2px solid #2b3310;
+            border-radius: 5px;
+            padding: 6px 10px;
+            box-shadow: 0 2px 0 #2b3310;
+        }
+
+        .gb-nav-link:hover {
+            background: #fef08a;
+        }
+
+        /* LCD Bezel Frame */
+        .gb-lcd-frame {
+            background: #374151;
+            border: 3px solid #1f2937;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Inner Dark Screen */
+        .gb-lcd-screen {
+            background: linear-gradient(180deg, #0b1320 0%, #111c2e 100%);
+            border: 3px solid #111827;
+            border-radius: 8px;
+            padding: 14px;
+            color: #ffffff;
+            max-height: 62vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Resume Summary & Character Portrait Banner */
+        .readiness-summary-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid #38bdf8;
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+
+        .readiness-resume-summary {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #f8fafc;
+        }
+
+        .readiness-portrait-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #162238;
+            border: 2px solid #38bdf8;
+            border-radius: 8px;
+            padding: 8px 12px;
+            flex-shrink: 0;
+        }
+
+        .readiness-portrait-img {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 6px;
+            border: 2px solid #e2e8f0;
+            background: #d8ead2;
+            image-rendering: pixelated;
+            display: block;
+        }
+
+        .readiness-portrait-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fde68a;
+        }
+
+        .readiness-portrait-role {
+            font-size: 11px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        /* 3 Main Readiness Boxes */
+        .readiness-sections-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .readiness-section-box {
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid #475569;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .readiness-section-title {
+            font-family: "Press Start 2P", monospace;
+            font-size: 10px;
+            color: #fbbf24;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #334155;
+            line-height: 1.4;
+        }
+
+        .readiness-table-head,
+        .readiness-table-row {
+            display: grid;
+            grid-template-columns: 1fr 64px 1.25fr;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .readiness-table-head {
+            font-size: 12px;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 0.6px;
+            padding-bottom: 4px;
+        }
+
+        .readiness-table-row {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .readiness-table-row:last-child {
+            border-bottom: none;
+        }
+
+        .readiness-col-role {
+            color: #ffffff;
+        }
+
+        .readiness-col-bring {
+            color: #ffffff;
+        }
+
+        .readiness-col-sprites {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Sprite cropping for pokeball.png & badges.png */
+        .pkmn-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            background-repeat: no-repeat;
+            background-size: 400% 200%;
+            image-rendering: pixelated;
+            display: inline-block;
+        }
+
+        .pkmn-badge {
+            background-image: url("badges.png");
+        }
+
+        .pkmn-ball {
+            background-image: url("pokeball.png");
+        }
+
+        .sprite-c0-r0 {
+            background-position: 0% 0%;
+        }
+
+        .sprite-c1-r0 {
+            background-position: 33.333% 0%;
+        }
+
+        .sprite-c2-r0 {
+            background-position: 66.666% 0%;
+        }
+
+        .sprite-c3-r0 {
+            background-position: 100% 0%;
+        }
+
+        .sprite-c0-r1 {
+            background-position: 0% 100%;
+        }
+
+        .sprite-c1-r1 {
+            background-position: 33.333% 100%;
+        }
+
+        .sprite-c2-r1 {
+            background-position: 66.666% 100%;
+        }
+
+        .sprite-c3-r1 {
+            background-position: 100% 100%;
+        }
+
+        /* Technical Skill Set Matrix Grid */
+        .readiness-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .readiness-skill-panel {
+            background: #131f33;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .readiness-skill-heading {
+            font-size: 12px;
+            font-weight: 700;
+            color: #38bdf8;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 4px;
+        }
+
+        .readiness-skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .readiness-skill-rating {
+            color: #facc15;
+            white-space: nowrap;
+        }
+
+        .readiness-closing-box {
+            background: #131f33;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        /* Bottom Controller Controls */
+        .gb-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 6px 10px 0;
+        }
+
+        .dpad-cluster {
+            display: grid;
+            grid-template-columns: repeat(3, 28px);
+            grid-template-rows: repeat(3, 28px);
+            gap: 2px;
+        }
+
+        .dpad-btn {
+            background: #1f2937;
+            color: #f9fafb;
+            border: 2px solid #0f172a;
+            border-radius: 4px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dpad-btn:hover {
+            background: #374151;
+        }
+
+        .dpad-up {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .dpad-left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .dpad-right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .dpad-down {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .gbc-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Pikaciu link button (ONLY on readiness.html) */
+        .pikaciu-btn {
+            display: inline-block;
+            text-decoration: none;
+            font-family: "Press Start 2P", monospace;
+            font-size: 9px;
+            padding: 5px 12px;
+            background: #facc15;
+            color: #111827;
+            border: 2px solid #111827;
+            border-radius: 5px;
+            box-shadow: 0 2px 0 #111827;
+            cursor: pointer;
+        }
+
+        .pikaciu-btn:hover {
+            background: #fef08a;
+        }
+
+        .gbc-landing-link {
+            text-decoration: none;
+            font-family: "Press Start 2P", monospace;
+            font-size: 13px;
+            background: #1e293b;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 2px solid #0f172a;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .gbc-g {
+            color: #f87171;
+        }
+
+        .gbc-a {
+            color: #60a5fa;
+        }
+
+        .gbc-m {
+            color: #facc15;
+        }
+
+        .gbc-e {
+            color: #4ade80;
+        }
+
+        .gbc-y {
+            color: #c084fc;
+        }
+
+        .gbc-c {
+            color: #38bdf8;
+        }
+
+        .gbc-co {
+            color: #fb923c;
+        }
+
+        .ab-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ab-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #991b1b;
+            color: #fef2f2;
+            border: 2px solid #450a0a;
+            font-family: "Press Start 2P", monospace;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #450a0a;
+        }
+
+        .ab-btn:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 760px) {
+
+            .readiness-summary-banner,
+            .readiness-skills-grid {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+            }
+
+            .readiness-table-head,
+            .readiness-table-row {
+                grid-template-columns: 1fr auto;
+            }
+
+            .readiness-col-bring {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gb-console-shell">
+        <header class="gb-top-header">
+            <div class="gb-brand-block">
+                <div class="gb-title-row">
+                    <span class="gb-power-dot" title="POWER ON"></span>
+                    <a href="main.html" class="gb-title" id="header-home-link">TTAN - TAN YONG JIAN</a>
+                </div>
+                <div class="gb-subtitle-row">
+                    <span class="gb-skill-pill">PySpark</span>
+                    <span class="gb-skill-pill">MS Fabric</span>
+                    <span class="gb-skill-pill">SQL / ETL</span>
+                    <span class="gb-skill-pill">Power BI</span>
+                    <span class="gb-skill-pill">Docker</span>
+                </div>
+            </div>
+
+            <nav class="gb-header-links" aria-label="Profile links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                    class="gb-nav-link">LINKEDIN</a>
+                <a href="https://github.com/ttan-ttan" target="_blank" rel="noopener noreferrer"
+                    class="gb-nav-link">GITHUB</a>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="gb-nav-link">RESUME</a>
+            </nav>
+        </header>
+
+        <main class="gb-lcd-frame">
+            <div class="gb-lcd-screen" id="readiness-lcd">
+                <!-- Resume Summary Banner with officeme.png Character Portrait -->
+                <div class="readiness-summary-banner">
+                    <div class="readiness-resume-summary">
+                        Junior Data Engineer with ~10 years of structural engineering and project management experience
+                        transitioning into IT. Completed the Generation Singapore Junior Data Engineering programme
+                        (end-to-end cloud pipelines &amp; analytics), Postgraduate Diploma in Cybersecurity, NTU
+                        Advanced Professional Certificate in Software Engineering, and SOC L1 Analyst experience at IRAS
+                        automating threat detection workflows—combining site-tested rigor, operational discipline, and
+                        cross-functional leadership to build reliable, scalable data infrastructure.
+                    </div>
+
+                    <div class="readiness-portrait-card">
+                        <img src="officeme.png" alt="Tan Yong Jian" class="readiness-portrait-img" />
+                        <div class="readiness-portrait-meta">
+                            <span>YJ</span>
+                            <span>LV 35</span>
+                            <span class="readiness-portrait-role">Data Eng</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="readiness-sections-stack">
+                    <!-- BOX 1: 3. Core Professional Capability Alignment -->
+                    <section class="readiness-section-box" id="box-alignment">
+                        <div class="readiness-section-title">3. CORE PROFESSIONAL CAPABILITY ALIGNMENT</div>
+                        <div class="readiness-table-head">
+                            <span>THE ROLE REQUIRES</span>
+                            <span></span>
+                            <span>WHAT I BRING</span>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Technical capability</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c0-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c0-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">SQL, ETL, PySpark &amp; MS Fabric</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Reliable delivery</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c1-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c1-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">10+ yrs complex delivery</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Sound judgment</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c2-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c2-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Mature judgment under pressure</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Systems thinking</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c3-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c3-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">End-to-end systems thinking</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Continuous improvement</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c0-r1" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c0-r1" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Automation &amp; optimization</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Governance &amp; quality</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c1-r1" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c1-r1" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Risk, docs &amp; data quality</div>
+                        </div>
+
+                        <div class="readiness-closing-box">
+                            Hands-on data engineering, proven delivery, and business understanding.
+                        </div>
+                    </section>
+
+                    <!-- BOX 2: 1. Engineering Discipline to Data Engineering Mapping -->
+                    <section class="readiness-section-box" id="box-mapping">
+                        <div class="readiness-section-title">1. ENGINEERING DISCIPLINE TO DATA ENGINEERING MAPPING</div>
+                        <div class="readiness-table-head">
+                            <span>ENGINEERING</span>
+                            <span></span>
+                            <span>DATA ENGINEERING</span>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Project Planning</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c0-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c0-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Schema, Workflow, Pipeline Planning</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Quality &amp; Risk Management</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c1-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c1-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Data Output Quality &amp; Security Sense</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Attention to Details</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c2-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c2-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Debugging, scoping edge-cases</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Documentation</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c3-r0" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c3-r0" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Proper documentation, structure, records</div>
+                        </div>
+
+                        <div class="readiness-table-row">
+                            <div class="readiness-col-role">Process Improvement</div>
+                            <div class="readiness-col-sprites">
+                                <span class="pkmn-icon pkmn-ball sprite-c2-r1" aria-hidden="true"></span>
+                                <span class="pkmn-icon pkmn-badge sprite-c2-r1" aria-hidden="true"></span>
+                            </div>
+                            <div class="readiness-col-bring">Workflow Automation, ETL End-to-End</div>
+                        </div>
+
+                        <div class="readiness-closing-box">
+                            KEY TAKEAWAY: I have been designing and improving complex systems long before entering
+                            technology.
+                        </div>
+                    </section>
+
+                    <!-- BOX 3: 2. Technical Skill Set Matrix -->
+                    <section class="readiness-section-box" id="box-skills">
+                        <div class="readiness-section-title">2. TECHNICAL SKILL SET MATRIX</div>
+                        <div class="readiness-skills-grid">
+                            <div class="readiness-skill-panel">
+                                <div class="readiness-skill-heading">CORE DATA ENGINEERING</div>
+                                <div class="readiness-skill-item">
+                                    <span>SQL (Queries, Joins, Aggregations)</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>Python (Pandas, Automation)</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>ETL / ELT Pipelines &amp; Ingestion</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>Microsoft Fabric &amp; Delta Lake</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>PySpark / Big Data Processing</span>
+                                    <span class="readiness-skill-rating">★★★☆☆</span>
+                                </div>
+                            </div>
+
+                            <div class="readiness-skill-panel">
+                                <div class="readiness-skill-heading">PLATFORMS &amp; SOFTWARE FOUNDATION</div>
+                                <div class="readiness-skill-item">
+                                    <span>Git &amp; GitHub Actions (CI/CD)</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>Dev Tools (VS Code, pgAdmin, Jupyter)</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>Power BI &amp; Semantic Modeling</span>
+                                    <span class="readiness-skill-rating">★★★★☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>Docker &amp; Containerization</span>
+                                    <span class="readiness-skill-rating">★★★☆☆</span>
+                                </div>
+                                <div class="readiness-skill-item">
+                                    <span>Full-Stack &amp; APIs (Spring Boot, JS, React)</span>
+                                    <span class="readiness-skill-rating">★★★☆☆</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="gb-controls-bar">
+            <div class="dpad-cluster" aria-label="Directional pad">
+                <button type="button" class="dpad-btn dpad-up" onclick="scrollReadiness(-160)"
+                    title="Scroll Up">▲</button>
+                <button type="button" class="dpad-btn dpad-left" onclick="focusReadinessBox(-1)"
+                    title="Previous Box">◀</button>
+                <button type="button" class="dpad-btn dpad-right" onclick="focusReadinessBox(1)"
+                    title="Next Box">▶</button>
+                <button type="button" class="dpad-btn dpad-down" onclick="scrollReadiness(160)"
+                    title="Scroll Down">▼</button>
+            </div>
+
+            <div class="gbc-logo-container">
+                <!-- Pikaciu link ONLY on readiness.html -->
+                <a href="jobsearch.html" class="pikaciu-btn" id="pikaciu-link">Pikaciu</a>
+                <a href="landing.html" class="gbc-landing-link" id="databoy-link">
+                    <span class="gbc-g">D</span><span class="gbc-a">A</span><span class="gbc-m">T</span><span
+                        class="gbc-e">A</span>
+                    <span class="gbc-o"> </span>
+                    <span class="gbc-y">B</span><span class="gbc-c">O</span><span class="gbc-co">Y</span>
+                </a>
+            </div>
+
+            <div class="ab-cluster" aria-label="Action buttons">
+                <button type="button" class="ab-btn btn-b" onclick="focusReadinessBox(-1)"
+                    title="Previous Box">B</button>
+                <button type="button" class="ab-btn btn-a" onclick="focusReadinessBox(1)" title="Next Box">A</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="audio.js"></script>
+    <script>
+        const READINESS_BOXES = ["box-alignment", "box-mapping", "box-skills"];
+        let readinessIndex = 0;
+        let battleIntroPlayed = false;
+
+        function playReadinessTrack() {
+            if (typeof AudioEngine !== "undefined") {
+                const src = AudioEngine.TRACKS?.readiness || "readiness.mp3";
+                AudioEngine.playTrack(src, "readiness");
+            }
+        }
+
+        function playBattleThenReadiness() {
+            if (typeof AudioEngine !== "undefined") {
+                if (!battleIntroPlayed) {
+                    battleIntroPlayed = true;
+                    AudioEngine.playBattleStart();
+                    setTimeout(() => {
+                        playReadinessTrack();
+                    }, 180);
+                } else {
+                    playReadinessTrack();
+                }
+            }
+        }
+
+        function focusReadinessBox(delta) {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playSelect();
+            readinessIndex = (readinessIndex + delta + READINESS_BOXES.length) % READINESS_BOXES.length;
+            const el = document.getElementById(READINESS_BOXES[readinessIndex]);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function scrollReadiness(dy) {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playSelect();
+            const lcd = document.getElementById("readiness-lcd");
+            if (lcd) lcd.scrollBy({ top: dy, behavior: "smooth" });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            playReadinessTrack();
+
+            function unlockReadinessAudio() {
+                playBattleThenReadiness();
+                document.removeEventListener("pointerdown", unlockReadinessAudio);
+                document.removeEventListener("keydown", unlockReadinessAudio);
+            }
+
+            document.addEventListener("pointerdown", unlockReadinessAudio);
+            document.addEventListener("keydown", unlockReadinessAudio);
+        });
+    </script>
+</body>
+
+</html>

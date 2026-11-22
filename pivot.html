@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pivot Story | Tan Yong Jian</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="console-wrapper">
+        <header class="gb-header">
+            <div class="gb-header-left">
+                <div class="power-row">
+                    <span class="power-led"></span>
+                    <a href="main.html" class="header-title" id="header-home-link">TTAN - TAN YONG JIAN</a>
+                </div>
+                <div class="tech-badges">
+                    <span class="tech-badge">PySpark</span>
+                    <span class="tech-badge">MS Fabric</span>
+                    <span class="tech-badge">SQL / ETL</span>
+                    <span class="tech-badge">Power BI</span>
+                    <span class="tech-badge">Docker</span>
+                </div>
+            </div>
+            <div class="gb-header-right">
+                <div class="nav-row-top">
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="nav-btn-link"
+                        id="nav-linkedin-link">LINKEDIN</a>
+                    <a href="https://github.com/ttan-ttan" target="_blank" rel="noopener noreferrer"
+                        class="nav-btn-link" id="nav-github-link">GITHUB</a>
+                    <button type="button" class="nav-btn-link nav-btn-resume" id="btn-resume-modal">RESUME</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="screen-frame">
+            <div class="lcd-screen" id="pivot-lcd" style="background-image: url('battle.jpg');">
+                <div class="main-screen-lower" id="pivot-intro-overlay">
+                    <div class="screen-header-bar">CAREER PIVOT &amp; PARALLEL UPSKILLING</div>
+                    <div class="cards-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                        <button type="button" class="option-card selected" id="btn-start-pivot">
+                            <span class="card-num">01</span>
+                            <span class="card-title">PIVOT PROCECESS</span>
+                            <span class="card-desc">PostGrad Diploma in Cybersecurity &rarr; 42SG &rarr; SOC L1 Analyst
+                                &rarr; SCTP Software
+                                Engineer &rarr; SCTP Data Engineer</span>
+                        </button>
+                        <button type="button" class="option-card" id="btn-play-pivot-video">
+                            <span class="card-num">02</span>
+                            <span class="card-title">WHY PIVOT?</span>
+                            <span class="card-desc">Watch career_pivot_story.mp4</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controller-panel">
+            <div class="dpad-container" aria-label="D-Pad">
+                <button type="button" class="dpad-btn dpad-up" id="dpad-up">&uarr;</button>
+                <button type="button" class="dpad-btn dpad-down" id="dpad-down">&darr;</button>
+                <button type="button" class="dpad-btn dpad-left" id="dpad-left">&larr;</button>
+                <button type="button" class="dpad-btn dpad-right" id="dpad-right">&rarr;</button>
+                <div class="dpad-center"></div>
+            </div>
+
+            <div class="gbc-logo-container">
+                <button type="button" class="battle-pause-slot-btn" id="controller-pause-btn"
+                    onclick="BattleEngine.togglePause()">PAUSE</button>
+                <a href="landing.html" class="gbc-text gbc-landing-link" id="databoy-landing-link"
+                    onclick="goToLanding(event)">
+                    <span class="gbc-g">D</span><span class="gbc-a">A</span><span class="gbc-m">T</span><span
+                        class="gbc-e">A</span>
+                    <span class="gbc-o"> </span>
+                    <span class="gbc-y">B</span><span class="gbc-c">O</span><span class="gbc-co">Y</span>
+                </a>
+            </div>
+
+            <div class="btn-container">
+                <div class="action-btn-wrapper">
+                    <button type="button" class="action-btn btn-b" id="btn-b">B</button>
+                    <span class="btn-label">BACK</span>
+                </div>
+                <div class="action-btn-wrapper">
+                    <button type="button" class="action-btn btn-a" id="btn-a">A</button>
+                    <span class="btn-label">PLAY</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="battle.js"></script>
+    <script>
+        const PIVOT_STEPS = [
+            {
+                name: "PSB Academy",
+                scale: "Part-Time",
+                level: "Stage 1",
+                nextLevel: "Stage 2",
+                role: "Postgrad Dip Cybersecurity",
+                period: "Mar 2023 - Oct 2023",
+                image: "cert1.png",
+                desc: "Ran concurrently with construction work until resigning in mid-2023 to commit to full-time coding training at 42SG while finishing e-learning cybersecurity modules.",
+                moves: ["Cybersecurity", "E-Learning", "Parallel Study", "Resigned Mid-2023"]
+            },
+            {
+                name: "42 Singapore",
+                scale: "Full-Time",
+                level: "Stage 2",
+                nextLevel: "Stage 3",
+                role: "42 Singapore Piscine",
+                period: "May 2023 - Jun 2023",
+                image: "cert2.png",
+                desc: "Completed intensive full-time coding training focused on algorithmic problem-solving, Unix/Linux environments, and C programming fundamentals.",
+                moves: ["C Programming", "Unix / Linux", "Algorithms", "Peer Coding"]
+            },
+            {
+                name: "IRAS (Spade Consulting)",
+                scale: "Full-Time",
+                level: "Stage 3",
+                nextLevel: "Stage 4",
+                role: "SOC L1 Analyst",
+                period: "Oct 2023 - Nov 2024",
+                image: "genger.jpg",
+                desc: "Monitored and investigated system/security logs in a 24/7 SOC environment, escalated incidents per SLAs, refined SIEM detection logic to cut response time by >50%, and automated reporting with Excel VBA.",
+                moves: ["Excel VBA", "24/7 SOC Logs", "SIEM Tuning", "SLA & Incident Ops"]
+            },
+            {
+                name: "NTU SCTP",
+                scale: "Part-Time",
+                level: "Stage 4",
+                nextLevel: "Stage 5",
+                role: "Adv Prof Cert Software Eng",
+                period: "May 2024 - Nov 2024",
+                image: "cert3.png",
+                desc: "Completed intensive full-stack software engineering training and built the Garang-Guni App marketplace in an Agile team with REST APIs, JWT auth, Docker, and CI/CD.",
+                moves: ["React & React Native", "Java Spring Boot", "PostgreSQL", "Docker & CI/CD"]
+            },
+            {
+                name: "Generation Singapore",
+                scale: "Full-Time",
+                level: "Stage 5",
+                nextLevel: "Stage 6",
+                role: "Junior Data Engineer",
+                period: "Jul 2026 - Oct 2026",
+                image: "cert4.png",
+                desc: "Completed 12-week SCTP programme (with Microsoft & Temasek Polytechnic) building Medallion Lakehouse pipelines, Star Schema models, ETL/ELT workflows, and Power BI dashboards.",
+                moves: ["PySpark & SQL", "Microsoft Fabric", "Star Schema / ETL", "Power BI & Git"]
+            },
+            {
+                name: "Career Pivot Story",
+                scale: "Highlight Reel",
+                level: "Stage 6",
+                nextLevel: "MAX",
+                role: "Pivot Journey Recap",
+                period: "2023 - 2026",
+                image: "cert4.png",
+                video: "career_pivot_story.mp4",
+                fullscreenVideo: true,
+                skipEndScreen: true,
+                desc: "Visual recap of transitioning from structural engineering and project management into cybersecurity, software engineering, and data engineering.",
+                moves: ["Site to Code", "Resilience", "Continuous Upskilling", "Data & Analytics"]
+            }
+        ];
+
+        const lcdEl = document.getElementById("pivot-lcd");
+        const introEl = document.getElementById("pivot-intro-overlay");
+        const startBtn = document.getElementById("btn-start-pivot");
+
+        function playPivotTrack() {
+            if (typeof AudioEngine !== "undefined") {
+                const src = AudioEngine.TRACKS?.pivot || "pivot.mp3";
+                AudioEngine.playTrack(src, "pivot");
+            }
+        }
+
+        function playPivotWithBattleSound() {
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playBattleStart();
+                setTimeout(() => {
+                    playPivotTrack();
+                }, 180);
+            }
+        }
+
+        BattleEngine.mount(lcdEl, {
+            projects: PIVOT_STEPS,
+            endTitle: "PIVOT JOURNEY COMPLETE!",
+            hideEndOverlayOnFinish: true,
+            onExit: () => {
+                if (introEl) introEl.style.display = "flex";
+            }
+        });
+
+        function launchPivot() {
+            playPivotWithBattleSound();
+            BattleEngine.triggerWithFlash(lcdEl, introEl, 0);
+        }
+
+        function launchCareerVideo() {
+            playPivotWithBattleSound();
+            BattleEngine.triggerWithFlash(lcdEl, introEl, PIVOT_STEPS.length - 1);
+        }
+
+        function goToLanding(e) {
+            if (e) e.preventDefault();
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playEnter();
+                AudioEngine.stopBgm();
+            }
+            setTimeout(() => {
+                window.location.href = "landing.html";
+            }, 90);
+        }
+
+        startBtn.addEventListener("click", launchPivot);
+        document.getElementById("btn-play-pivot-video").addEventListener("click", launchCareerVideo);
+        document.getElementById("btn-a").addEventListener("click", () => {
+            if (!BattleEngine.isActive()) {
+                launchPivot();
+            }
+        });
+
+        document.getElementById("btn-b").addEventListener("click", () => {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+            if (BattleEngine.isActive()) {
+                BattleEngine.exit(introEl);
+            } else {
+                window.location.href = "main.html";
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !BattleEngine.isActive()) {
+                e.preventDefault();
+                launchPivot();
+            } else if (e.key === "Escape" && BattleEngine.isActive()) {
+                BattleEngine.exit(introEl);
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const shouldPlayPivot = params.get("bgm") === "pivot";
+            if (shouldPlayPivot) {
+                playPivotTrack();
+            } else if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playNormalBgm();
+            }
+
+            function unlockPivotAudio() {
+                if (typeof AudioEngine !== "undefined" && !AudioEngine.muted) {
+                    if (shouldPlayPivot) {
+                        playPivotTrack();
+                    } else if (AudioEngine.bgmAudio && AudioEngine.bgmAudio.paused) {
+                        AudioEngine.bgmAudio.play().catch(() => { });
+                    }
+                }
+                document.removeEventListener("pointerdown", unlockPivotAudio);
+                document.removeEventListener("keydown", unlockPivotAudio);
+            }
+
+            document.addEventListener("pointerdown", unlockPivotAudio);
+            document.addEventListener("keydown", unlockPivotAudio);
+        });
+    </script>
+</body>
+
+</html>

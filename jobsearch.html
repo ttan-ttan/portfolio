@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DATA BOY - Job Search Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b111a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            font-family: "JetBrains Mono", "Consolas", "Segoe UI", sans-serif;
+        }
+
+        /* Outer Olive Game Boy Shell */
+        .gb-console-shell {
+            width: 100%;
+            max-width: 980px;
+            background: #8fa328;
+            border: 4px solid #2b3310;
+            border-radius: 20px;
+            padding: 16px 20px 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Top Header Strip */
+        .gb-top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #788a1e;
+            border: 2px solid #2b3310;
+            border-radius: 10px;
+            padding: 8px 14px;
+        }
+
+        .gb-brand-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .gb-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gb-power-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+            border: 1px solid #14532d;
+        }
+
+        .gb-title {
+            font-family: "Press Start 2P", monospace;
+            font-size: 13px;
+            color: #111827;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .gb-title:hover {
+            text-decoration: underline;
+        }
+
+        .gb-subtitle-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .gb-skill-pill {
+            font-size: 11px;
+            font-weight: 700;
+            background: #e6f0c8;
+            color: #1e293b;
+            border: 1.5px solid #2b3310;
+            border-radius: 4px;
+            padding: 2px 7px;
+        }
+
+        .gb-header-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gb-nav-link {
+            text-decoration: none;
+            font-family: "Press Start 2P", monospace;
+            font-size: 9px;
+            color: #111827;
+            background: #d9e5b2;
+            border: 2px solid #2b3310;
+            border-radius: 5px;
+            padding: 6px 10px;
+            box-shadow: 0 2px 0 #2b3310;
+            cursor: pointer;
+        }
+
+        .gb-nav-link:hover {
+            background: #fef08a;
+        }
+
+        /* LCD Bezel Frame */
+        .gb-lcd-frame {
+            background: #374151;
+            border: 3px solid #1f2937;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Inner Screen Split: Upper Notes/Photo + Lower Visit Log */
+        .gb-lcd-screen {
+            background: linear-gradient(180deg, #0b1320 0%, #111c2e 100%);
+            border: 3px solid #111827;
+            border-radius: 8px;
+            padding: 14px;
+            color: #ffffff;
+            min-height: 430px;
+            max-height: 65vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel-box {
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid #475569;
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .panel-box.upper-box {
+            border-color: #38bdf8;
+        }
+
+        .panel-box.lower-box {
+            border-color: #facc15;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 6px;
+        }
+
+        .panel-title {
+            font-family: "Press Start 2P", monospace;
+            font-size: 10px;
+            color: #fbbf24;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4ade80;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 110px;
+            resize: vertical;
+            background: #09101c;
+            color: #f8fafc;
+            border: 1.5px solid #334155;
+            border-radius: 6px;
+            padding: 10px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .retro-action-btn {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 5px;
+            border: 1.5px solid #94a3b8;
+            background: #1e293b;
+            color: #f8fafc;
+            cursor: pointer;
+        }
+
+        .retro-action-btn:hover {
+            background: #334155;
+            border-color: #38bdf8;
+        }
+
+        .retro-action-btn.primary {
+            background: #0284c7;
+            border-color: #7dd3fc;
+            color: #ffffff;
+        }
+
+        .retro-action-btn.primary:hover {
+            background: #0369a1;
+        }
+
+        .retro-action-btn.danger {
+            background: #7f1d1d;
+            border-color: #fca5a5;
+            color: #fef2f2;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .photo-card {
+            background: #131f33;
+            border: 1.5px solid #475569;
+            border-radius: 6px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .photo-thumb {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            background: #0b1320;
+        }
+
+        .photo-caption {
+            font-size: 10px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .photo-remove-btn {
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            border: 1px solid #f87171;
+            background: #450a0a;
+            color: #fecaca;
+            cursor: pointer;
+            align-self: flex-end;
+        }
+
+        /* GitHub Sync Drawer */
+        .github-drawer {
+            display: none;
+            background: #0d1726;
+            border: 1.5px dashed #38bdf8;
+            border-radius: 6px;
+            padding: 10px;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .github-drawer.open {
+            display: flex;
+        }
+
+        .github-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 8px;
+        }
+
+        .mini-input {
+            width: 100%;
+            background: #09101c;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        /* Lower Visitor Tracker Section */
+        .visitor-stats-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #131f33;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .visitor-count-pill {
+            color: #34d399;
+        }
+
+        .visitor-who-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .visitor-log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .visitor-log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #0d1726;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .visitor-who {
+            color: #fde68a;
+            font-weight: 700;
+        }
+
+        .visitor-time {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* Bottom Controller Controls */
+        .gb-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 6px 10px 0;
+        }
+
+        .dpad-cluster {
+            display: grid;
+            grid-template-columns: repeat(3, 28px);
+            grid-template-rows: repeat(3, 28px);
+            gap: 2px;
+        }
+
+        .dpad-btn {
+            background: #1f2937;
+            color: #f9fafb;
+            border: 2px solid #0f172a;
+            border-radius: 4px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dpad-btn:hover {
+            background: #374151;
+        }
+
+        .dpad-up {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .dpad-left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .dpad-right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .dpad-down {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .gbc-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .gbc-landing-link {
+            text-decoration: none;
+            font-family: "Press Start 2P", monospace;
+            font-size: 13px;
+            background: #1e293b;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 2px solid #0f172a;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .gbc-g {
+            color: #f87171;
+        }
+
+        .gbc-a {
+            color: #60a5fa;
+        }
+
+        .gbc-m {
+            color: #facc15;
+        }
+
+        .gbc-e {
+            color: #4ade80;
+        }
+
+        .gbc-y {
+            color: #c084fc;
+        }
+
+        .gbc-c {
+            color: #38bdf8;
+        }
+
+        .gbc-co {
+            color: #fb923c;
+        }
+
+        .ab-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ab-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #991b1b;
+            color: #fef2f2;
+            border: 2px solid #450a0a;
+            font-family: "Press Start 2P", monospace;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #450a0a;
+        }
+
+        .ab-btn:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 760px) {
+            .visitor-log-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gb-console-shell">
+        <header class="gb-top-header">
+            <div class="gb-brand-block">
+                <div class="gb-title-row">
+                    <span class="gb-power-dot" title="POWER ON"></span>
+                    <a href="main.html" class="gb-title" id="header-home-link">TTAN - TAN YONG JIAN</a>
+                </div>
+                <div class="gb-subtitle-row">
+                    <span class="gb-skill-pill">PySpark</span>
+                    <span class="gb-skill-pill">MS Fabric</span>
+                    <span class="gb-skill-pill">SQL / ETL</span>
+                    <span class="gb-skill-pill">Power BI</span>
+                    <span class="gb-skill-pill">Docker</span>
+                </div>
+            </div>
+
+            <nav class="gb-header-links" aria-label="Profile links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                    class="gb-nav-link">LINKEDIN</a>
+                <a href="https://github.com/ttan-ttan" target="_blank" rel="noopener noreferrer"
+                    class="gb-nav-link">GITHUB</a>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="gb-nav-link">RESUME</a>
+            </nav>
+        </header>
+
+        <main class="gb-lcd-frame">
+            <div class="gb-lcd-screen" id="jobsearch-lcd">
+                <!-- UPPER PART: Free-text Box + Photo Attachment & Persistent Gallery -->
+                <section class="panel-box upper-box" id="upper-notes-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">JOB SEARCH NOTES &amp; PHOTO LOG</span>
+                        <span class="status-badge" id="save-status">Saved locally</span>
+                    </div>
+
+                    <textarea id="job-notes-input" class="notes-textarea"
+                        placeholder="Type job search notes, roles, interview prep, links, or reminders here..."></textarea>
+
+                    <div class="action-row">
+                        <button type="button" class="retro-action-btn primary" id="btn-save-note">SAVE NOTE</button>
+
+                        <label for="photo-upload-input" class="retro-action-btn">ATTACH PHOTO</label>
+                        <input type="file" id="photo-upload-input" accept="image/*" multiple style="display:none;" />
+
+                        <button type="button" class="retro-action-btn" id="btn-export-json">EXPORT JSON (FOR
+                            GITHUB)</button>
+                        <button type="button" class="retro-action-btn" id="btn-toggle-gh">PUSH VIA GITHUB API</button>
+                    </div>
+
+                    <div class="github-drawer" id="github-drawer">
+                        <div style="font-size:11px; color:#bae6fd;">
+                            Optional direct commit via GitHub REST API (token is never saved in code; leave blank to
+                            only export JSON).
+                        </div>
+                        <div class="github-grid">
+                            <input type="text" id="gh-repo" class="mini-input"
+                                placeholder="owner/repo (e.g. ttan-ttan/portfolio)" />
+                            <input type="text" id="gh-path" class="mini-input" value="jobsearch-log.json"
+                                placeholder="file path in repo" />
+                            <input type="password" id="gh-token" class="mini-input"
+                                placeholder="GitHub Token (ghp_...)" />
+                        </div>
+                        <div class="action-row">
+                            <button type="button" class="retro-action-btn primary" id="btn-push-gh">COMMIT TO
+                                GITHUB</button>
+                            <span id="gh-push-status" style="font-size:11px; color:#fde68a;"></span>
+                        </div>
+                    </div>
+
+                    <div class="photo-gallery" id="photo-gallery"></div>
+                </section>
+
+                <!-- LOWER PART: Visitor Count, By Who & At What Time -->
+                <section class="panel-box lower-box" id="lower-visitor-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">VISITOR TRACKER (WHO &amp; WHEN)</span>
+                        <button type="button" class="retro-action-btn danger" id="btn-clear-visits"
+                            style="padding:3px 8px; font-size:11px;">CLEAR LOG</button>
+                    </div>
+
+                    <div class="visitor-stats-bar">
+                        <span class="visitor-count-pill" id="visit-count-display">TOTAL VISITS: 0</span>
+                        <div class="visitor-who-group">
+                            <label for="visitor-name-input" style="font-size:12px; color:#cbd5e1;">VISITOR:</label>
+                            <input type="text" id="visitor-name-input" class="mini-input" style="width:165px;"
+                                placeholder="e.g. YJ or Recruiter" />
+                            <button type="button" class="retro-action-btn" id="btn-update-visitor"
+                                style="padding:4px 8px; font-size:11px;">SET WHO</button>
+                        </div>
+                    </div>
+
+                    <div class="visitor-log-list" id="visitor-log-list"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="gb-controls-bar">
+            <div class="dpad-cluster" aria-label="Directional pad">
+                <button type="button" class="dpad-btn dpad-up" onclick="scrollScreen(-150)" title="Scroll Up">▲</button>
+                <button type="button" class="dpad-btn dpad-left" onclick="saveNoteNow()" title="Save Note">◀</button>
+                <button type="button" class="dpad-btn dpad-right" onclick="saveNoteNow()" title="Save Note">▶</button>
+                <button type="button" class="dpad-btn dpad-down" onclick="scrollScreen(150)"
+                    title="Scroll Down">▼</button>
+            </div>
+
+            <div class="gbc-logo-container">
+                <a href="landing.html" class="gbc-landing-link" id="databoy-link" onclick="goToLanding(event)">
+                    <span class="gbc-g">D</span><span class="gbc-a">A</span><span class="gbc-m">T</span><span
+                        class="gbc-e">A</span>
+                    <span class="gbc-o"> </span>
+                    <span class="gbc-y">B</span><span class="gbc-c">O</span><span class="gbc-co">Y</span>
+                </a>
+            </div>
+
+            <div class="ab-cluster" aria-label="Action buttons">
+                <button type="button" class="ab-btn btn-b" onclick="goBackToMain()" title="Back to Console">B</button>
+                <button type="button" class="ab-btn btn-a" onclick="saveNoteNow()" title="Save Note">A</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="audio.js"></script>
+    <script>
+        const NOTE_STORAGE_KEY = "ttan_jobsearch_note_v1";
+        const VISITOR_COUNT_KEY = "ttan_jobsearch_visit_count_v1";
+        const VISITOR_LOG_KEY = "ttan_jobsearch_visit_log_v1";
+        const VISITOR_NAME_KEY = "ttan_jobsearch_visitor_name_v1";
+        const DB_NAME = "ttan_jobsearch_db_v1";
+        const PHOTO_STORE = "photos";
+
+        const notesInput = document.getElementById("job-notes-input");
+        const saveStatus = document.getElementById("save-status");
+        const photoUploadInput = document.getElementById("photo-upload-input");
+        const photoGallery = document.getElementById("photo-gallery");
+        const visitCountDisplay = document.getElementById("visit-count-display");
+        const visitorLogList = document.getElementById("visitor-log-list");
+        const visitorNameInput = document.getElementById("visitor-name-input");
+        const lcdScreen = document.getElementById("jobsearch-lcd");
+
+        let cachedPhotos = [];
+
+        function openPhotoDb() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+                        db.createObjectStore(PHOTO_STORE, { keyPath: "id", autoIncrement: true });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function loadPhotosFromDb() {
+            const db = await openPhotoDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(PHOTO_STORE, "readonly");
+                const store = tx.objectStore(PHOTO_STORE);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function savePhotoToDb(name, dataUrl) {
+            const db = await openPhotoDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(PHOTO_STORE, "readwrite");
+                const store = tx.objectStore(PHOTO_STORE);
+                const req = store.add({
+                    name,
+                    dataUrl,
+                    addedAt: new Date().toLocaleString()
+                });
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deletePhotoFromDb(id) {
+            const db = await openPhotoDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(PHOTO_STORE, "readwrite");
+                const store = tx.objectStore(PHOTO_STORE);
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function renderPhotos() {
+            photoGallery.innerHTML = "";
+            if (!cachedPhotos.length) {
+                const empty = document.createElement("div");
+                empty.style.fontSize = "12px";
+                empty.style.color = "#94a3b8";
+                empty.textContent = "No photos attached yet.";
+                photoGallery.appendChild(empty);
+                return;
+            }
+
+            cachedPhotos.forEach((p) => {
+                const card = document.createElement("div");
+                card.className = "photo-card";
+
+                const img = document.createElement("img");
+                img.src = p.dataUrl;
+                img.alt = p.name;
+                img.className = "photo-thumb";
+
+                const cap = document.createElement("div");
+                cap.className = "photo-caption";
+                cap.title = `${p.name} (${p.addedAt || ""})`;
+                cap.textContent = p.name;
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "photo-remove-btn";
+                delBtn.textContent = "Remove";
+                delBtn.onclick = async () => {
+                    if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+                    await deletePhotoFromDb(p.id);
+                    cachedPhotos = await loadPhotosFromDb();
+                    renderPhotos();
+                };
+
+                card.appendChild(img);
+                card.appendChild(cap);
+                card.appendChild(delBtn);
+                photoGallery.appendChild(card);
+            });
+        }
+
+        function saveNoteNow() {
+            localStorage.setItem(NOTE_STORAGE_KEY, notesInput.value);
+            saveStatus.textContent = `Saved locally (${new Date().toLocaleTimeString()})`;
+            if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+        }
+
+        function loadNoteNow() {
+            const saved = localStorage.getItem(NOTE_STORAGE_KEY);
+            if (saved !== null) {
+                notesInput.value = saved;
+            }
+        }
+
+        function formatTimestamp(d = new Date()) {
+            return d.toLocaleString("en-SG", {
+                year: "numeric",
+                month: "short",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+        }
+
+        function getVisitorLabel() {
+            const stored = localStorage.getItem(VISITOR_NAME_KEY);
+            return stored && stored.trim() ? stored.trim() : "Guest / Local User";
+        }
+
+        function renderVisitorLog(count, logs) {
+            visitCountDisplay.textContent = `TOTAL VISITS (THIS BROWSER): ${count}`;
+            visitorLogList.innerHTML = "";
+
+            if (!logs.length) {
+                const empty = document.createElement("div");
+                empty.style.fontSize = "12px";
+                empty.style.color = "#94a3b8";
+                empty.textContent = "No visit entries recorded yet.";
+                visitorLogList.appendChild(empty);
+                return;
+            }
+
+            logs.slice().reverse().forEach((entry) => {
+                const row = document.createElement("div");
+                row.className = "visitor-log-item";
+
+                const whoSpan = document.createElement("span");
+                whoSpan.className = "visitor-who";
+                whoSpan.textContent = `By: ${entry.who}`;
+
+                const timeSpan = document.createElement("span");
+                timeSpan.className = "visitor-time";
+                timeSpan.textContent = `At: ${entry.time}`;
+
+                row.appendChild(whoSpan);
+                row.appendChild(timeSpan);
+                visitorLogList.appendChild(row);
+            });
+        }
+
+        function recordVisitOncePerLoad() {
+            const currentCount = parseInt(localStorage.getItem(VISITOR_COUNT_KEY) || "0", 10) + 1;
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem(VISITOR_LOG_KEY) || "[]");
+                if (!Array.isArray(logs)) logs = [];
+            } catch {
+                logs = [];
+            }
+
+            const entry = {
+                who: getVisitorLabel(),
+                time: formatTimestamp(new Date())
+            };
+            logs.push(entry);
+
+            localStorage.setItem(VISITOR_COUNT_KEY, String(currentCount));
+            localStorage.setItem(VISITOR_LOG_KEY, JSON.stringify(logs));
+            renderVisitorLog(currentCount, logs);
+        }
+
+        function exportJsonBackup() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                notes: notesInput.value,
+                visitCount: parseInt(localStorage.getItem(VISITOR_COUNT_KEY) || "0", 10),
+                visitorLogs: JSON.parse(localStorage.getItem(VISITOR_LOG_KEY) || "[]"),
+                photos: cachedPhotos
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "jobsearch-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+            if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+        }
+
+        async function pushToGitHubApi() {
+            const statusEl = document.getElementById("gh-push-status");
+            const repo = document.getElementById("gh-repo").value.trim();
+            const path = (document.getElementById("gh-path").value.trim() || "jobsearch-log.json").replace(/^\/+/, "");
+            const token = document.getElementById("gh-token").value.trim();
+
+            if (!repo || !token) {
+                statusEl.textContent = "Enter owner/repo and GitHub token first.";
+                return;
+            }
+
+            statusEl.textContent = "Committing...";
+            const contentObj = {
+                updatedAt: new Date().toISOString(),
+                notes: notesInput.value,
+                photosCount: cachedPhotos.length
+            };
+            const encodedContent = btoa(unescape(encodeURIComponent(JSON.stringify(contentObj, null, 2))));
+
+            try {
+                const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+                let sha = undefined;
+                const getRes = await fetch(apiUrl, {
+                    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+                });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: `Update jobsearch log (${new Date().toISOString()})`,
+                        content: encodedContent,
+                        ...(sha ? { sha } : {})
+                    })
+                });
+
+                if (!putRes.ok) {
+                    const errText = await putRes.text();
+                    throw new Error(`HTTP ${putRes.status}: ${errText.slice(0, 120)}`);
+                }
+
+                statusEl.textContent = `Committed to ${repo}/${path}`;
+                if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+            } catch (err) {
+                statusEl.textContent = `Push failed: ${err.message}`;
+            }
+        }
+
+        function scrollScreen(dy) {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playSelect();
+            lcdScreen.scrollBy({ top: dy, behavior: "smooth" });
+        }
+
+        function goBackToMain() {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+            window.location.href = "main.html";
+        }
+
+        function goToLanding(e) {
+            if (e) e.preventDefault();
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playEnter();
+                AudioEngine.stopBgm();
+            }
+            setTimeout(() => {
+                window.location.href = "landing.html";
+            }, 90);
+        }
+
+        document.getElementById("btn-save-note").addEventListener("click", saveNoteNow);
+        notesInput.addEventListener("input", () => {
+            localStorage.setItem(NOTE_STORAGE_KEY, notesInput.value);
+            saveStatus.textContent = "Auto-saved locally";
+        });
+
+        photoUploadInput.addEventListener("change", async (e) => {
+            const files = Array.from(e.target.files || []);
+            for (const file of files) {
+                if (!file.type.startsWith("image/")) continue;
+                const dataUrl = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                await savePhotoToDb(file.name, dataUrl);
+            }
+            cachedPhotos = await loadPhotosFromDb();
+            renderPhotos();
+            photoUploadInput.value = "";
+            if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", exportJsonBackup);
+        document.getElementById("btn-toggle-gh").addEventListener("click", () => {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playSelect();
+            document.getElementById("github-drawer").classList.toggle("open");
+        });
+        document.getElementById("btn-push-gh").addEventListener("click", pushToGitHubApi);
+
+        document.getElementById("btn-update-visitor").addEventListener("click", () => {
+            const val = visitorNameInput.value.trim();
+            if (val) {
+                localStorage.setItem(VISITOR_NAME_KEY, val);
+                const logs = JSON.parse(localStorage.getItem(VISITOR_LOG_KEY) || "[]");
+                if (logs.length > 0) {
+                    logs[logs.length - 1].who = val;
+                    localStorage.setItem(VISITOR_LOG_KEY, JSON.stringify(logs));
+                }
+                const count = parseInt(localStorage.getItem(VISITOR_COUNT_KEY) || "0", 10);
+                renderVisitorLog(count, logs);
+                if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+            }
+        });
+
+        document.getElementById("btn-clear-visits").addEventListener("click", () => {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+            localStorage.setItem(VISITOR_COUNT_KEY, "0");
+            localStorage.setItem(VISITOR_LOG_KEY, "[]");
+            renderVisitorLog(0, []);
+        });
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            visitorNameInput.value = getVisitorLabel();
+            loadNoteNow();
+            recordVisitOncePerLoad();
+
+            try {
+                cachedPhotos = await loadPhotosFromDb();
+                renderPhotos();
+            } catch {
+                photoGallery.innerHTML = `<div style="font-size:12px; color:#fca5a5;">IndexedDB unavailable in this browser mode.</div>`;
+            }
+
+            if (typeof AudioEngine !== "undefined") {
+                const src = AudioEngine.TRACKS?.project || AudioEngine.TRACKS?.normal || "main.mp3";
+                AudioEngine.playTrack(src, "jobsearch");
+            }
+        });
+    </script>
+</body>
+
+</html>

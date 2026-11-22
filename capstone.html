@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DATA BOY - Capstone Projects Overworld</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="capstone.css" />
+    <style>
+        a.gb-title {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gb-console-shell">
+        <header class="gb-top-header">
+            <div class="gb-brand-block">
+                <div class="gb-title-row">
+                    <span class="gb-power-dot" title="POWER ON"></span>
+                    <a href="main.html" class="gb-title" id="header-home-link">TTAN - TAN YONG JIAN</a>
+                </div>
+                <div class="gb-subtitle-row">
+                    <span class="gb-skill-pill">PySpark</span>
+                    <span class="gb-skill-pill">MS Fabric</span>
+                    <span class="gb-skill-pill">SQL / ETL</span>
+                    <span class="gb-skill-pill">Power BI</span>
+                    <span class="gb-skill-pill">Docker</span>
+                </div>
+            </div>
+
+            <nav class="gb-header-links" aria-label="Profile links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                    class="gb-nav-link">LINKEDIN</a>
+                <a href="https://github.com/ttan-ttan" target="_blank" rel="noopener noreferrer"
+                    class="gb-nav-link">GITHUB</a>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="gb-nav-link">RESUME</a>
+            </nav>
+        </header>
+
+        <main class="gb-lcd-frame">
+            <div class="gb-lcd-screen" id="map-container">
+                <div class="overworld-map-bg"></div>
+                <div class="door-flash-overlay" id="flash-overlay"></div>
+
+                <!-- Hotspot 1: Leadership (Left House Only) -->
+                <div class="building-hotspot" id="spot-leadership" title="Leadership (CRISP-DM Olist)"
+                    onclick="navigateToProject('https://ttan-ttan.github.io/CRISP-DM-Olist/', 'Leadership House')">
+                </div>
+
+                <!-- Hotspot 2: Hospital Project (Red PC Building) -->
+                <div class="building-hotspot" id="spot-hospital" title="Hospital Wait Time Project"
+                    onclick="navigateToProject('https://ttan-ttan.github.io/hospital_wait_time/', 'Hospital Wait Time Center')">
+                </div>
+
+                <!-- Hotspot 3: Olist Market Analysis (Blue MART Building) -->
+                <div class="building-hotspot" id="spot-olist" title="Olist E-Commerce Market Analysis"
+                    onclick="navigateToProject('https://ttan-ttan.github.io/ttan-olist-project/', 'Olist Market Analysis Mart')">
+                </div>
+
+                <!-- Hotspot 4: Job Search Tool (In Construction Stall) -->
+                <div class="building-hotspot" id="spot-construction" title="Job Search Tool (In Construction)"
+                    onclick="navigateToProject('jobsearch.html', 'Job Search Tool Stall')"></div>
+
+                <!-- Player Sprite (me.png) -->
+                <div class="player-sprite" id="player"></div>
+
+                <!-- Dialogue / Location Tooltip Box -->
+                <div class="overworld-hud-banner" id="hud-text">
+                    Use D-Pad / Arrows to walk, or click a building!
+                </div>
+            </div>
+        </main>
+
+        <footer class="gb-controls-bar">
+            <div class="dpad-cluster" aria-label="Directional pad">
+                <button type="button" class="dpad-btn dpad-up" onclick="movePlayer(0, -4)" title="Walk Up">▲</button>
+                <button type="button" class="dpad-btn dpad-left" onclick="movePlayer(-4, 0)"
+                    title="Walk Left">◀</button>
+                <button type="button" class="dpad-btn dpad-right" onclick="movePlayer(4, 0)"
+                    title="Walk Right">▶</button>
+                <button type="button" class="dpad-btn dpad-down" onclick="movePlayer(0, 4)" title="Walk Down">▼</button>
+            </div>
+
+            <div class="gbc-logo-container">
+                <a href="landing.html" class="gbc-landing-link" id="databoy-link">
+                    <span class="gbc-g">D</span><span class="gbc-a">A</span><span class="gbc-m">T</span><span
+                        class="gbc-e">A</span>
+                    <span class="gbc-o"> </span>
+                    <span class="gbc-y">B</span><span class="gbc-c">O</span><span class="gbc-co">Y</span>
+                </a>
+            </div>
+
+            <div class="ab-cluster" aria-label="Action buttons">
+                <button type="button" class="ab-btn btn-b" onclick="interactBuilding()"
+                    title="Back / Interact">B</button>
+                <button type="button" class="ab-btn btn-a" onclick="interactBuilding()"
+                    title="Enter Building">A</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="audio.js"></script>
+    <script>
+        let playerX = 20;
+        let playerY = 62;
+        let isTransitioning = false;
+        let lastTriggeredDoorUrl = "";
+        let battleIntroPlayed = false;
+
+        const playerEl = document.getElementById("player");
+        const hudEl = document.getElementById("hud-text");
+        const flashEl = document.getElementById("flash-overlay");
+
+        function playProjectTrack() {
+            if (typeof AudioEngine !== "undefined") {
+                const src = AudioEngine.TRACKS?.project || "project.mp3";
+                AudioEngine.playTrack(src, "project");
+            }
+        }
+
+        function playBattleThenProject() {
+            if (typeof AudioEngine !== "undefined") {
+                if (!battleIntroPlayed) {
+                    battleIntroPlayed = true;
+                    AudioEngine.playBattleStart();
+                    setTimeout(() => {
+                        playProjectTrack();
+                    }, 180);
+                } else {
+                    playProjectTrack();
+                }
+            }
+        }
+
+        // Leadership restricted to left house only (minX: 19, maxX: 39)
+        const DOORS = [
+            {
+                name: "Leadership Project",
+                url: "https://ttan-ttan.github.io/CRISP-DM-Olist/",
+                minX: 19, maxX: 39, minY: 3, maxY: 23
+            },
+            {
+                name: "Hospital Wait Time Project",
+                url: "https://ttan-ttan.github.io/hospital_wait_time/",
+                minX: 31, maxX: 49, minY: 36, maxY: 60
+            },
+            {
+                name: "Olist Market Analysis Project",
+                url: "https://ttan-ttan.github.io/ttan-olist-project/",
+                minX: 49, maxX: 64, minY: 36, maxY: 60
+            },
+            {
+                name: "Job Search Tool (In Construction)",
+                url: "jobsearch.html",
+                minX: 35, maxX: 53, minY: 74, maxY: 96
+            }
+        ];
+
+        function updatePlayerPosition() {
+            playerX = Math.max(2, Math.min(92, playerX));
+            playerY = Math.max(2, Math.min(90, playerY));
+
+            playerEl.style.left = playerX + "%";
+            playerEl.style.top = playerY + "%";
+
+            checkDoorCollision();
+        }
+
+        function movePlayer(dx, dy) {
+            if (isTransitioning) return;
+            playerX += dx;
+            playerY += dy;
+            updatePlayerPosition();
+        }
+
+        function checkDoorCollision() {
+            let currentDoor = null;
+
+            for (const door of DOORS) {
+                if (
+                    playerX >= door.minX &&
+                    playerX <= door.maxX &&
+                    playerY >= door.minY &&
+                    playerY <= door.maxY
+                ) {
+                    currentDoor = door;
+                    break;
+                }
+            }
+
+            if (!currentDoor) {
+                lastTriggeredDoorUrl = "";
+                hudEl.textContent = "Use D-Pad / Arrows to walk, or click a building!";
+                return;
+            }
+
+            hudEl.textContent = `Press A / Enter to open: ${currentDoor.name}`;
+
+            const onThreshold =
+                (currentDoor.name.includes("Hospital") && playerY <= 44 && playerX >= 36 && playerX <= 42) ||
+                (currentDoor.name.includes("Olist Market") && playerY <= 44 && playerX >= 52 && playerX <= 58) ||
+                (currentDoor.name.includes("Leadership") && playerY <= 15) ||
+                (currentDoor.name.includes("Construction") && playerY >= 82);
+
+            if (onThreshold && lastTriggeredDoorUrl !== currentDoor.url) {
+                lastTriggeredDoorUrl = currentDoor.url;
+                navigateToProject(currentDoor.url, currentDoor.name);
+            }
+        }
+
+        function interactBuilding() {
+            for (const door of DOORS) {
+                if (
+                    playerX >= door.minX &&
+                    playerX <= door.maxX &&
+                    playerY >= door.minY &&
+                    playerY <= door.maxY
+                ) {
+                    navigateToProject(door.url, door.name);
+                    return;
+                }
+            }
+        }
+
+        function navigateToProject(url, name) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            hudEl.textContent = `Opening ${name} in new tab...`;
+            if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+
+            flashEl.classList.add("active");
+            setTimeout(() => {
+                window.open(url, "_blank", "noopener,noreferrer");
+                flashEl.classList.remove("active");
+                isTransitioning = false;
+                hudEl.textContent = "Use D-Pad / Arrows to walk, or click a building!";
+            }, 300);
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+                movePlayer(0, -3);
+            } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+                movePlayer(0, 3);
+            } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+                movePlayer(-3, 0);
+            } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+                movePlayer(3, 0);
+            } else if (e.key === "Enter" || e.key === " ") {
+                interactBuilding();
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            playProjectTrack();
+
+            function unlockCapstoneAudio() {
+                playBattleThenProject();
+                document.removeEventListener("pointerdown", unlockCapstoneAudio);
+                document.removeEventListener("keydown", unlockCapstoneAudio);
+            }
+
+            document.addEventListener("pointerdown", unlockCapstoneAudio);
+            document.addEventListener("keydown", unlockCapstoneAudio);
+        });
+
+        updatePlayerPosition();
+    </script>
+</body>
+
+</html>

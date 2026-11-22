@@ -1,0 +1,162 @@
+/* gb-pokemon-theme.css - Authentic Pokemon Game Boy styling for header, cards & battle */
+
+:root {
+    --gb-olive-dark: #5c6b1c;
+    --gb-olive-mid: #8fa328;
+    --gb-olive-light: #c4d65a;
+    --gb-screen-bg: #0f172a;
+    --gb-screen-panel: #162238;
+    --gb-border-dark: #111827;
+    --gb-poke-yellow: #facc15;
+    --gb-poke-red: #ef4444;
+    --gb-poke-blue: #38bdf8;
+    --gb-poke-green: #4ade80;
+}
+
+/* TTAN & DATA BOY cartridge / title badges */
+.gb-ttan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #111827;
+    color: #f8fafc;
+    border: 3px solid #facc15;
+    border-radius: 6px;
+    box-shadow: 0 3px 0 #000000, inset 0 0 0 2px #334155;
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
+}
+
+.gb-ttan-badge:hover {
+    transform: translateY(-2px);
+    border-color: #4ade80;
+    box-shadow: 0 5px 0 #000000, 0 0 12px rgba(74, 222, 128, 0.45);
+}
+
+.gb-ttan-badge::before {
+    content: "▶";
+    color: #facc15;
+    font-size: 9px;
+}
+
+.gb-databoy-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 14px;
+    background: #1e293b;
+    border: 3px solid #0f172a;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 #0f172a, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    font-family: "Press Start 2P", monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.gb-databoy-logo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #0f172a, 0 0 14px rgba(56, 189, 248, 0.5);
+}
+
+/* LINKEDIN / GITHUB / RESUME Game Boy cartridge buttons */
+.gb-top-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gb-cart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    color: #111827;
+    background: linear-gradient(180deg, #f3f7dc 0%, #c8d984 100%);
+    border: 2.5px solid #111827;
+    border-radius: 5px;
+    padding: 7px 10px;
+    box-shadow: 0 3px 0 #111827;
+    cursor: pointer;
+    transition: transform 0.07s ease, background 0.12s ease, box-shadow 0.07s ease;
+}
+
+.gb-cart-btn:hover {
+    background: linear-gradient(180deg, #fef9c3 0%, #facc15 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #111827, 0 0 10px rgba(250, 204, 21, 0.55);
+}
+
+.gb-cart-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #111827;
+}
+
+/* 4 Landing Cards: Pokémon status / encounter card style */
+.gb-poke-card {
+    position: relative;
+    background: linear-gradient(180deg, #162238 0%, #0f172a 100%);
+    border: 3px solid #94a3b8;
+    border-radius: 8px;
+    padding: 14px;
+    color: #f8fafc;
+    box-shadow: 0 4px 0 #090d16, inset 0 0 0 2px #1e293b;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gb-poke-card:hover {
+    transform: translateY(-3px);
+    border-color: #facc15;
+    box-shadow: 0 7px 0 #090d16, 0 0 16px rgba(250, 204, 21, 0.45);
+}
+
+.gb-poke-card:hover::before {
+    content: "▶";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    color: #facc15;
+    animation: gbCursorBlink 0.7s steps(2, start) infinite;
+}
+
+@keyframes gbCursorBlink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0.25;
+    }
+}
+
+/* Screen flash when entering battle */
+.gb-battle-flash {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.12s ease;
+}
+
+.gb-battle-flash.flash-on {
+    opacity: 0.95;
+}

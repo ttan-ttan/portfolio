@@ -1,0 +1,288 @@
+/* readiness.css - Scoped readiness view with transparent-look sprites & bold white rows */
+
+.readiness-lcd-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0b1320 0%, #111c2e 100%);
+    color: #ffffff;
+    font-family: "JetBrains Mono", "Consolas", "Segoe UI", sans-serif;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Top hero box with resume summary + large character portrait */
+.readiness-summary-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 12px 14px;
+}
+
+.readiness-resume-summary {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #f8fafc;
+}
+
+.readiness-portrait-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #162238;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    flex-shrink: 0;
+}
+
+.readiness-portrait-img {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 5px;
+    border: 2px solid #e2e8f0;
+    background: #d8ead2;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.readiness-portrait-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fde68a;
+}
+
+.readiness-portrait-role {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+/* All 3 static sections displayed together */
+.readiness-sections-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.readiness-section-box {
+    background: rgba(15, 23, 42, 0.95);
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.readiness-section-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    color: #fbbf24;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #334155;
+    line-height: 1.4;
+}
+
+.readiness-table-head,
+.readiness-table-row {
+    display: grid;
+    grid-template-columns: 1fr 64px 1.25fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.readiness-table-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: #34d399;
+    letter-spacing: 0.6px;
+    padding-bottom: 4px;
+}
+
+.readiness-table-row {
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.readiness-table-row:last-child {
+    border-bottom: none;
+}
+
+.readiness-col-role {
+    color: #ffffff;
+}
+
+.readiness-col-bring {
+    color: #ffffff;
+}
+
+.readiness-col-sprites {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+/* Removes white square background on dark surfaces */
+.pkmn-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+    background-size: 400% 200%;
+    image-rendering: pixelated;
+    mix-blend-mode: multiply;
+    filter: contrast(1.08) saturate(1.15);
+    border-radius: 50%;
+}
+
+.pkmn-badge {
+    background-image: url("badges.png");
+}
+
+.pkmn-ball {
+    background-image: url("pokeball.png");
+}
+
+.sprite-c0-r0 {
+    background-position: 0% 0%;
+}
+
+.sprite-c1-r0 {
+    background-position: 33.333% 0%;
+}
+
+.sprite-c2-r0 {
+    background-position: 66.666% 0%;
+}
+
+.sprite-c3-r0 {
+    background-position: 100% 0%;
+}
+
+.sprite-c0-r1 {
+    background-position: 0% 100%;
+}
+
+.sprite-c1-r1 {
+    background-position: 33.333% 100%;
+}
+
+.sprite-c2-r1 {
+    background-position: 66.666% 100%;
+}
+
+.sprite-c3-r1 {
+    background-position: 100% 100%;
+}
+
+/* Skills matrix 2-column grid */
+.readiness-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.readiness-skill-panel {
+    background: #131f33;
+    border: 1px solid #475569;
+    border-radius: 5px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.readiness-skill-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: #34d399;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 4px;
+}
+
+.readiness-skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.readiness-skill-rating {
+    color: #facc15;
+    white-space: nowrap;
+}
+
+.readiness-closing-box {
+    background: #131f33;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+/* Pikaciu button above DATA BOY on readiness.html only */
+.pikaciu-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    padding: 5px 12px;
+    background: #facc15;
+    color: #111827;
+    border: 2px solid #111827;
+    border-radius: 5px;
+    box-shadow: 0 2px 0 #111827;
+    cursor: pointer;
+}
+
+.pikaciu-btn:hover {
+    background: #fef08a;
+}
+
+@media (max-width: 760px) {
+
+    .readiness-summary-banner,
+    .readiness-skills-grid {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    .readiness-table-head,
+    .readiness-table-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .readiness-col-bring {
+        grid-column: 1 / -1;
+    }
+
+    .readiness-table-row,
+    .readiness-closing-box {
+        font-size: 14px;
+    }
+}

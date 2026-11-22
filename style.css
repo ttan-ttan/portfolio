@@ -1,0 +1,1098 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Press+Start+2P&display=swap');
+
+:root {
+    --gb-shell: #8bac0f;
+    --gb-shell-dark: #306230;
+    --gb-light: #e0f8d0;
+    --gb-mid: #9bbc0f;
+    --gb-dark: #0f380f;
+    --char-bg: #eef7e8;
+    --char-border: #1e3a24;
+    --panel-parchment: #f4efe2;
+    --panel-blue: #dcebf7;
+    --panel-border: #1d3557;
+    --accent-amber: #ffbe0b;
+    --accent-coral: #ff595e;
+    --accent-mint: #52b788;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Fira Code', monospace;
+    background-color: #161b22;
+    color: #f8fafc;
+}
+
+/* =========================================================
+   LANDING PAGE (landing.html)
+   ========================================================= */
+.landing-body {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+}
+
+.landing-content {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(14px, 2.5vw, 28px);
+}
+
+/* Title & Start Button positioned below half of the page */
+.landing-center-title {
+    margin-top: 52vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    z-index: 5;
+}
+
+.landing-title-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 3vw, 34px);
+    color: #fff8dc;
+    text-shadow:
+        3px 3px 0 #000,
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        0 5px 0 #1e293b;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.landing-start-btn {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(11px, 1.5vw, 15px);
+    color: #000;
+    background-color: var(--accent-amber);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.landing-start-btn:hover {
+    background-color: #ffd166;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+.landing-start-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+/* Split Quotes Container Around Red Line with Gap & L-to-R Text */
+.landing-quotes-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 60px;
+    width: 100%;
+    margin-top: auto;
+    z-index: 6;
+}
+
+.landing-quotes-container .character-dialogue-row.left-speaker {
+    width: 60%;
+    flex: 0 0 41%;
+    min-width: 0;
+}
+
+.landing-quotes-container .character-dialogue-row.right-speaker {
+    width: calc(45% - 24px);
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.landing-quotes-container .character-dialogue-row.right-speaker .dialogue-box {
+    border-left: 3px solid var(--char-border);
+    border-right: none;
+    padding: clamp(5px, 0.8vw, 8px) clamp(20px, 3vw, 28px) clamp(5px, 0.8vw, 8px) clamp(8px, 1.2vw, 12px);
+}
+
+.landing-quotes-container .character-dialogue-row.right-speaker .speaker-label,
+.landing-quotes-container .character-dialogue-row.right-speaker .dialogue-text {
+    text-align: left;
+}
+
+/* =========================================================
+   CHARACTER PORTRAIT & DIALOGUE BOXES
+   ========================================================= */
+.character-dialogue-row {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    background: var(--char-bg);
+    border: 3px solid var(--char-border);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+    color: var(--char-border);
+}
+
+.character-portrait-frame {
+    flex: 0 0 auto;
+    width: clamp(56px, 8vw, 84px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d8edd0;
+    border-right: 3px solid var(--char-border);
+    padding: 4px;
+}
+
+.right-speaker .character-portrait-frame {
+    border-right: none;
+    border-left: 3px solid var(--char-border);
+}
+
+.character-portrait-img {
+    width: 100%;
+    height: 100%;
+    max-height: 76px;
+    object-fit: contain;
+    display: block;
+}
+
+.dialogue-box {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: clamp(6px, 1vw, 10px) clamp(22px, 3vw, 30px) clamp(6px, 1vw, 10px) clamp(10px, 1.4vw, 14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dialogue-body {
+    min-width: 0;
+}
+
+.speaker-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(8px, 1vw, 10px);
+    color: #2d5a27;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.dialogue-text {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(11px, 1.35vw, 14px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: #112214;
+    text-align: left;
+    word-wrap: break-word;
+}
+
+/* Blinking Bottom-Right Triangle */
+.dialogue-triangle {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #1e3a24;
+    animation: blinkTriangle 0.85s steps(1, end) infinite;
+}
+
+@keyframes blinkTriangle {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   MAIN CONSOLE LAYOUT (main.html)
+   ========================================================= */
+.console-wrapper {
+    max-width: 1120px;
+    margin: 12px auto;
+    padding: clamp(10px, 1.8vw, 18px);
+    background: linear-gradient(160deg, #9eb832 0%, #6d8c1d 100%);
+    border: 4px solid #1b2612;
+    border-radius: 16px 16px 44px 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Top Header HUD (height reduced ~25% for compact proportions) */
+.gb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 6px 12px;
+    background: var(--panel-blue);
+    color: var(--panel-border);
+    border: 3px solid var(--panel-border);
+    border-radius: 8px;
+}
+
+.gb-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.power-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.power-led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+    border: 1px solid #0f172a;
+}
+
+.header-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(11px, 1.4vw, 15px);
+    color: var(--panel-border);
+    text-decoration: none;
+}
+
+.header-title.focused,
+.nav-btn-link.focused {
+    outline: 3px solid var(--accent-coral);
+    outline-offset: 2px;
+}
+
+.tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tech-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    background: var(--panel-parchment);
+    color: var(--panel-border);
+    border: 1.5px solid var(--panel-border);
+    border-radius: 4px;
+}
+
+.gb-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.nav-row-top {
+    display: flex;
+    gap: 6px;
+}
+
+.nav-btn-link {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    background: var(--panel-parchment);
+    color: var(--panel-border);
+    border: 2px solid var(--panel-border);
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-btn-link:hover {
+    background: var(--accent-amber);
+}
+
+.nav-btn-resume {
+    background: #fde68a;
+}
+
+/* Screen Frame & Responsive LCD */
+.screen-frame {
+    background: #334155;
+    border: 3px solid #0f172a;
+    border-radius: 10px 10px 26px 10px;
+    padding: clamp(8px, 1.4vw, 14px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lcd-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 340px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 3px solid #0f172a;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Lower Overworld Cards Positioned Below 50% of Screen */
+.main-screen-lower {
+    width: 100%;
+    height: 48%;
+    min-height: 155px;
+    padding: 6px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.25));
+}
+
+.screen-header-bar {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(9px, 1.15vw, 12px);
+    color: #fff8dc;
+    text-shadow: 2px 2px 0 #000;
+    padding: 2px 4px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+
+.option-card {
+    background: var(--panel-parchment);
+    color: var(--panel-border);
+    border: 3px solid var(--panel-border);
+    border-radius: 6px;
+    padding: clamp(6px, 0.9vw, 10px);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.option-card:hover,
+.option-card.selected {
+    background: var(--panel-blue);
+    border-color: var(--accent-coral);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 0 var(--panel-border);
+}
+
+.card-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: #b45309;
+}
+
+.card-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(8px, 1vw, 11px);
+    line-height: 1.3;
+    color: var(--panel-border);
+}
+
+.card-desc {
+    font-size: clamp(9.5px, 1.1vw, 11.5px);
+    line-height: 1.25;
+    color: #334155;
+}
+
+/* =========================================================
+   BATTLE SCREEN & TRANSITIONS 
+   ========================================================= */
+.battle-flash-active {
+    animation: gbTripleFlash 0.6s steps(2, end) forwards;
+}
+
+@keyframes gbTripleFlash {
+    0% {
+        filter: brightness(1) contrast(1);
+    }
+
+    16% {
+        filter: brightness(0.05) contrast(2.5);
+    }
+
+    32% {
+        filter: brightness(1.8) contrast(0.8);
+    }
+
+    48% {
+        filter: brightness(0.05) contrast(2.5);
+    }
+
+    64% {
+        filter: brightness(1.8) contrast(0.8);
+    }
+
+    80% {
+        filter: brightness(0.05) contrast(2.5);
+    }
+
+    100% {
+        filter: brightness(1) contrast(1);
+    }
+}
+
+.battle-stage {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #9be0a8;
+    background-image: url('battle.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.battle-stage.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.battle-arena {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: clamp(6px, 1vw, 10px);
+}
+
+/* Top-Left Project HP Bar */
+.enemy-hud {
+    position: relative;
+    z-index: 4;
+    width: min(42%, 290px);
+    background: #e8e6d5;
+    border: 3px solid #2b2d2f;
+    border-radius: 6px 2px 12px 2px;
+    padding: 5px 8px;
+    color: #111827;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
+}
+
+.enemy-hud.slide-out {
+    transform: translateX(-135%);
+    opacity: 0;
+}
+
+.enemy-hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(9.5px, 1.2vw, 12.5px);
+    font-weight: 600;
+}
+
+.hp-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    background: #3b3d3f;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.hp-tag {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #f4a226;
+}
+
+.hp-track {
+    flex: 1;
+    height: 8px;
+    background: #1f2933;
+    border: 1px solid #111;
+    overflow: hidden;
+}
+
+.hp-fill {
+    width: 100%;
+    height: 100%;
+    background: #4ade80;
+    transition: width 3s linear, background-color 1s linear;
+}
+
+/* Bigger Project Image occupying more of the battle field */
+.enemy-visual-slot {
+    position: absolute;
+    top: clamp(6px, 1.2vw, 12px);
+    right: clamp(8px, 1.5vw, 16px);
+    width: min(56%, 390px);
+    aspect-ratio: 16 / 10;
+    z-index: 3;
+    transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
+}
+
+.enemy-visual-slot.slide-out {
+    transform: translateX(135%);
+    opacity: 0;
+}
+
+.enemy-visual-img,
+.enemy-visual-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #0f172a;
+}
+
+/* Lower-Right Status & EXP Level-Up Card */
+.project-hud-card {
+    position: absolute;
+    right: clamp(8px, 1.5vw, 16px);
+    bottom: 6px;
+    z-index: 4;
+    width: min(50%, 340px);
+    background: #eceae0;
+    border: 3px solid #2b2d2f;
+    border-radius: 12px 2px 2px 6px;
+    padding: 5px 8px;
+    color: #111827;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
+}
+
+.project-hud-card.slide-out {
+    transform: translateX(135%);
+    opacity: 0;
+}
+
+.project-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(9.5px, 1.2vw, 12px);
+    font-weight: 600;
+}
+
+.project-hud-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(8.5px, 1.05vw, 11px);
+    color: #374151;
+    margin-top: 2px;
+}
+
+/* Bottom EXP bar increases as project progresses */
+.project-mini-bar {
+    height: 6px;
+    width: 100%;
+    background: #cbd5e1;
+    border: 1px solid #1e293b;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.project-mini-fill {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: width 3s linear;
+}
+
+/* Bottom Explanation & 4-Box Moves */
+.battle-bottom-panel {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    background: #334155;
+    border-top: 3px solid #0f172a;
+    min-height: clamp(84px, 15vw, 116px);
+    transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
+}
+
+.battle-bottom-panel.slide-out {
+    transform: translateY(115%);
+    opacity: 0;
+}
+
+.battle-desc-box {
+    flex: 1.15;
+    background: #172238;
+    color: #f8fafc;
+    border: 3px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(9px, 1.15vw, 11.5px);
+    line-height: 1.3;
+    overflow-y: auto;
+}
+
+.battle-moves-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.battle-move-pill {
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(8.5px, 1.05vw, 11px);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.move-red {
+    border: 3px solid #e11d48;
+}
+
+.move-amber {
+    border: 3px solid #d97706;
+}
+
+.move-green {
+    border: 3px solid #16a34a;
+}
+
+.move-blue {
+    border: 3px solid #2563eb;
+}
+
+/* End Screen with duck.gif + Repeat Button */
+.battle-end-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(15, 23, 42, 0.92);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.battle-end-overlay.active {
+    display: flex;
+}
+
+.duck-finish-img {
+    max-height: 62%;
+    max-width: 75%;
+    object-fit: contain;
+    border: 3px solid #e0f8d0;
+    background: #0f172a;
+}
+
+.repeat-battle-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 8px 12px;
+    background: var(--accent-amber);
+    color: #000;
+    border: 3px solid #000;
+    cursor: pointer;
+}
+
+/* =========================================================
+   PHYSICAL CONTROLLER PANEL
+   ========================================================= */
+.controller-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 18px;
+    background: #7c9624;
+    border: 3px solid #233015;
+    border-radius: 12px 12px 34px 12px;
+}
+
+.dpad-container {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex: 0 0 auto;
+}
+
+.dpad-btn {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 2px solid #090d16;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dpad-btn:active {
+    background: #475569;
+}
+
+.dpad-up {
+    top: 0;
+    left: 32px;
+    border-radius: 4px 4px 0 0;
+}
+
+.dpad-down {
+    bottom: 0;
+    left: 32px;
+    border-radius: 0 0 4px 4px;
+}
+
+.dpad-left {
+    top: 32px;
+    left: 0;
+    border-radius: 4px 0 0 4px;
+}
+
+.dpad-right {
+    top: 32px;
+    right: 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.dpad-center {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    width: 32px;
+    height: 32px;
+    background: #1e293b;
+    border: 1px solid #090d16;
+}
+
+.gbc-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    user-select: none;
+}
+
+.battle-pause-slot-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    width: 84px;
+    height: 34px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #a9c93d;
+    color: #17220c;
+    border: 2px solid #1b2612;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.battle-pause-slot-btn:hover {
+    background: #c5df64;
+    color: #17220c;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.battle-pause-slot-btn.paused {
+    background: #fde68a;
+    border-color: #8f6b16;
+    color: #7f1d1d;
+}
+
+.gbc-landing-link {
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gbc-landing-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #000;
+}
+
+.gbc-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 1.4vw, 15px);
+    letter-spacing: 1px;
+    background: rgba(15, 23, 42, 0.72);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid #0f172a;
+}
+
+.gbc-g {
+    color: #ff595e;
+}
+
+.gbc-a {
+    color: #ffca3a;
+}
+
+.gbc-m {
+    color: #8ac926;
+}
+
+.gbc-e {
+    color: #1982c4;
+}
+
+.gbc-b {
+    color: #ff924c;
+}
+
+.gbc-o {
+    color: #ff595e;
+}
+
+.gbc-y {
+    color: #ffca3a;
+}
+
+.gbc-c {
+    color: #52b788;
+}
+
+.gbc-co {
+    color: #4cc9f0;
+}
+
+.gbc-l {
+    color: #f72585;
+}
+
+.gbc-or {
+    color: #ffca3a;
+}
+
+.btn-container {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.action-btn-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #1e1b18;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1e1b18;
+}
+
+.action-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #1e1b18;
+}
+
+.btn-b {
+    background: #be123c;
+}
+
+.btn-a {
+    background: #b91c1c;
+}
+
+.btn-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #0f172a;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-content {
+    background: var(--panel-parchment);
+    color: var(--panel-border);
+    border: 4px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 6px 6px 0 #000;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+@media (max-width: 820px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-screen-lower {
+        height: auto;
+        min-height: 190px;
+    }
+
+    .battle-bottom-panel {
+        flex-direction: column;
+    }
+
+    .enemy-visual-slot {
+        position: absolute;
+        top: clamp(6px, 1.2vw, 12px);
+        right: clamp(8px, 1.5vw, 16px);
+        width: min(56%, 390px);
+        aspect-ratio: 16 / 10;
+        z-index: 3;
+        background: #0f172a;
+        border: 3px solid #111827;
+        box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+        transition: transform 0.35s ease-in-out, opacity 0.35s ease-in-out;
+    }
+}
+
+@media (max-width: 640px) {
+    .gb-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gb-header-right {
+        align-items: flex-start;
+    }
+
+    .landing-quotes-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .landing-quotes-container .character-dialogue-row.left-speaker,
+    .landing-quotes-container .character-dialogue-row.right-speaker {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .controller-panel {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+.enemy-visual-slot.expanding-fullscreen {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    z-index: 8;
+    border: none;
+    box-shadow: none;
+    transition:
+        top 0.9s ease-in-out,
+        right 0.9s ease-in-out,
+        bottom 0.9s ease-in-out,
+        left 0.9s ease-in-out,
+        width 0.9s ease-in-out,
+        height 0.9s ease-in-out;
+}
+
+.enemy-visual-slot.expanding-fullscreen .enemy-visual-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
+
+.battle-end-overlay.hidden-for-pivot,
+.battle-end-overlay.hidden-for-pivot.active {
+    display: none !important;
+}

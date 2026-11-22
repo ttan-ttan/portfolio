@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Console | Tan Yong Jian</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="console-wrapper">
+        <!-- Top Header HUD -->
+        <header class="gb-header">
+            <div class="gb-header-left">
+                <div class="power-row">
+                    <span class="power-led"></span>
+                    <a href="main.html" class="header-title" id="header-home-link">TTAN - TAN YONG JIAN</a>
+                </div>
+                <div class="tech-badges">
+                    <span class="tech-badge">PySpark</span>
+                    <span class="tech-badge">MS Fabric</span>
+                    <span class="tech-badge">SQL / ETL</span>
+                    <span class="tech-badge">Power BI</span>
+                    <span class="tech-badge">Docker</span>
+                </div>
+            </div>
+            <div class="gb-header-right">
+                <div class="nav-row-top">
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="nav-btn-link"
+                        id="nav-linkedin-link">LINKEDIN</a>
+                    <a href="https://github.com/ttan-ttan" target="_blank" rel="noopener noreferrer"
+                        class="nav-btn-link" id="nav-github-link">GITHUB</a>
+                    <button type="button" class="nav-btn-link nav-btn-resume" id="btn-resume-modal">RESUME</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Screen Frame & LCD Display -->
+        <div class="screen-frame">
+            <div class="lcd-screen" id="main-lcd" style="background-image: url('choose.jpg');">
+
+                <!-- Overworld 4-Card Menu Overlay -->
+                <div class="main-screen-lower" id="main-intro-overlay">
+                    <div class="screen-header-bar">SELECT A MODULE TO EXPLORE</div>
+
+                    <div class="cards-grid">
+                        <!-- Card 01: Structural Engineering Projects (Battle Mode on Main LCD) -->
+                        <button type="button" class="option-card selected" id="card-0" onmouseenter="selectCard(0)"
+                            onclick="launchCard(0)">
+                            <div class="card-num">01</div>
+                            <div class="card-title">Structural Career</div>
+                            <div class="card-desc">10-year engineering &amp; project management history</div>
+                        </button>
+
+                        <!-- Card 02: Career Pivot Story (Redirects to pivot.html) -->
+                        <button type="button" class="option-card" id="card-1" onmouseenter="selectCard(1)"
+                            onclick="launchCard(1)">
+                            <div class="card-num">02</div>
+                            <div class="card-title">Pivot Story</div>
+                            <div class="card-desc">Upskilling &amp; transition into tech industry</div>
+                        </button>
+
+                        <!-- Card 03: Capstone & Technical Work -->
+                        <button type="button" class="option-card" id="card-2" onmouseenter="selectCard(2)"
+                            onclick="launchCard(2)">
+                            <div class="card-num">03</div>
+                            <div class="card-title">Capstone Projects</div>
+                            <div class="card-desc">Olist Lakehouse, Garang-Guni App &amp; ETL Work</div>
+                        </button>
+
+                        <!-- Card 04: Skills & Industry Readiness -->
+                        <button type="button" class="option-card" id="card-3" onmouseenter="selectCard(3)"
+                            onclick="launchCard(3)">
+                            <div class="card-num">04</div>
+                            <div class="card-title">Readiness</div>
+                            <div class="card-desc">Technical stack, certifications &amp; contact info</div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Physical Game Boy Controller Panel -->
+        <div class="controller-panel">
+            <div class="dpad-container" aria-label="D-Pad Controls">
+                <button type="button" class="dpad-btn dpad-up" id="dpad-up" onclick="navigateCard(-2)">&uarr;</button>
+                <button type="button" class="dpad-btn dpad-down" id="dpad-down"
+                    onclick="navigateCard(2)">&darr;</button>
+                <button type="button" class="dpad-btn dpad-left" id="dpad-left"
+                    onclick="navigateCard(-1)">&larr;</button>
+                <button type="button" class="dpad-btn dpad-right" id="dpad-right"
+                    onclick="navigateCard(1)">&rarr;</button>
+                <div class="dpad-center"></div>
+            </div>
+
+            <div class="gbc-logo-container">
+                <button type="button" class="battle-pause-slot-btn" id="controller-pause-btn"
+                    onclick="BattleEngine.togglePause()">PAUSE</button>
+                <a href="landing.html" class="gbc-text gbc-landing-link" id="databoy-landing-link"
+                    onclick="goToLanding(event)">
+                    <span class="gbc-g">D</span><span class="gbc-a">A</span><span class="gbc-m">T</span><span
+                        class="gbc-e">A</span>
+                    <span class="gbc-o"> </span>
+                    <span class="gbc-y">B</span><span class="gbc-c">O</span><span class="gbc-co">Y</span>
+                </a>
+            </div>
+
+            <div class="btn-container">
+                <div class="action-btn-wrapper">
+                    <button type="button" class="action-btn btn-b" id="btn-b">B</button>
+                    <span class="btn-label">BACK</span>
+                </div>
+                <div class="action-btn-wrapper">
+                    <button type="button" class="action-btn btn-a" id="btn-a">A</button>
+                    <span class="btn-label">SELECT</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Modal -->
+    <div class="modal-overlay" id="resume-modal">
+        <div class="modal-content">
+            <div style="font-family:'Press Start 2P', monospace; font-size:12px; margin-bottom:12px;">RESUME / CONTACT
+            </div>
+            <p style="font-size:12px; line-height:1.4; color:#334155; margin-bottom:16px;">
+                Tan Yong Jian<br />
+                Data Engineering &amp; Software Development<br />
+                Singapore
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px;">
+                <a href="TanYongJian_JDE10..docx" class="nav-btn-link" download
+                    style="text-decoration:none;">DOWNLOAD</a>
+                <button type="button" class="nav-btn-link" onclick="closeResumeModal()">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="battle.js"></script>
+    <script>
+        const cardIds = ["card-0", "card-1", "card-2", "card-3"];
+        let currentIdx = 0;
+
+        const lcdEl = document.getElementById("main-lcd");
+        const introOverlayEl = document.getElementById("main-intro-overlay");
+
+        function playMainBgm() {
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playNormalBgm();
+            }
+        }
+
+        function playBattleSequence(trackSrc = null) {
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playBattleStart();
+                setTimeout(() => {
+                    if (trackSrc && typeof AudioEngine.playTrack === "function") {
+                        AudioEngine.playTrack(trackSrc, "card-track");
+                    } else {
+                        AudioEngine.playBattleBgm();
+                    }
+                }, 180);
+            }
+        }
+
+        // Mount default construction deck on main.html LCD
+        BattleEngine.mount(lcdEl, {
+            onExit: () => {
+                playMainBgm();
+                if (introOverlayEl) introOverlayEl.style.display = "flex";
+            }
+        });
+
+        // Wire hover blip & click sound to LINKEDIN, GITHUB, RESUME, TTAN, and DATA BOY
+        ["header-home-link", "nav-linkedin-link", "nav-github-link", "btn-resume-modal", "databoy-landing-link"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener("mouseenter", () => {
+                if (typeof AudioEngine !== "undefined") AudioEngine.playSelect();
+            });
+            el.addEventListener("click", () => {
+                if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+            });
+        });
+
+        function goToLanding(e) {
+            if (e) e.preventDefault();
+            if (typeof AudioEngine !== "undefined") {
+                AudioEngine.playEnter();
+                AudioEngine.stopBgm();
+            }
+            setTimeout(() => {
+                window.location.href = "landing.html";
+            }, 90);
+        }
+
+        function selectCard(idx) {
+            if (BattleEngine.isActive()) return;
+            currentIdx = idx;
+            cardIds.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle("selected", i === currentIdx);
+            });
+            if (typeof AudioEngine !== "undefined") AudioEngine.playSelect();
+        }
+
+        function navigateCard(delta) {
+            if (BattleEngine.isActive()) return;
+            let newIdx = currentIdx + delta;
+            if (newIdx < 0) newIdx = cardIds.length - 1;
+            if (newIdx >= cardIds.length) newIdx = 0;
+            selectCard(newIdx);
+        }
+
+        function launchCard(idx) {
+            switch (idx) {
+                case 0:
+                    // Card 01: Structural Career Battle Sequence on main.html LCD
+                    playBattleSequence(AudioEngine?.TRACKS?.battle || "battle.mp3");
+                    BattleEngine.triggerWithFlash(lcdEl, introOverlayEl, 0);
+                    break;
+                case 1:
+                    // Card 02: Career Pivot Story Page
+                    playBattleSequence(AudioEngine?.TRACKS?.pivot || "pivot.mp3");
+                    setTimeout(() => {
+                        window.location.href = "pivot.html";
+                    }, 220);
+                    break;
+                case 2:
+                    // Card 03: Capstone Projects Page
+                    playBattleSequence(AudioEngine?.TRACKS?.project || "project.mp3");
+                    setTimeout(() => {
+                        window.location.href = "capstone.html";
+                    }, 220);
+                    break;
+                case 3:
+                    // Card 04: Technical Readiness Page
+                    playBattleSequence(AudioEngine?.TRACKS?.readiness || "readiness.mp3");
+                    setTimeout(() => {
+                        window.location.href = "readiness.html";
+                    }, 220);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // Controller Panel Button Listeners
+        document.getElementById("btn-a").addEventListener("click", () => {
+            if (!BattleEngine.isActive()) {
+                launchCard(currentIdx);
+            }
+        });
+
+        document.getElementById("btn-b").addEventListener("click", () => {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+            if (BattleEngine.isActive()) {
+                playMainBgm();
+                BattleEngine.exit(introOverlayEl);
+            } else {
+                window.location.href = "landing.html";
+            }
+        });
+
+        // Keyboard Shortcuts
+        document.addEventListener("keydown", (e) => {
+            if (BattleEngine.isActive()) {
+                if (e.key === "Escape") {
+                    playMainBgm();
+                    BattleEngine.exit(introOverlayEl);
+                }
+                return;
+            }
+
+            switch (e.key) {
+                case "ArrowLeft":
+                    e.preventDefault();
+                    navigateCard(-1);
+                    break;
+                case "ArrowRight":
+                    e.preventDefault();
+                    navigateCard(1);
+                    break;
+                case "ArrowUp":
+                    e.preventDefault();
+                    navigateCard(-2);
+                    break;
+                case "ArrowDown":
+                    e.preventDefault();
+                    navigateCard(2);
+                    break;
+                case "Enter":
+                case " ":
+                case "a":
+                case "A":
+                    e.preventDefault();
+                    launchCard(currentIdx);
+                    break;
+                case "Escape":
+                case "b":
+                case "B":
+                    e.preventDefault();
+                    if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+                    window.location.href = "landing.html";
+                    break;
+            }
+        });
+
+        // Resume Modal Logic
+        const resumeModal = document.getElementById("resume-modal");
+        document.getElementById("btn-resume-modal")?.addEventListener("click", () => {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playEnter();
+            resumeModal.style.display = "flex";
+        });
+
+        function closeResumeModal() {
+            if (typeof AudioEngine !== "undefined") AudioEngine.playBack();
+            resumeModal.style.display = "none";
+        }
+
+        resumeModal?.addEventListener("click", (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+
+        // Auto-start main BGM on load & first user gesture
+        document.addEventListener("DOMContentLoaded", () => {
+            playMainBgm();
+
+            function unlockMainBgm() {
+                if (typeof AudioEngine !== "undefined" && !AudioEngine.muted) {
+                    if (!AudioEngine.currentTrack) {
+                        AudioEngine.playNormalBgm();
+                    } else if (AudioEngine.bgmAudio && AudioEngine.bgmAudio.paused) {
+                        AudioEngine.bgmAudio.play().catch(() => { });
+                    }
+                }
+                document.removeEventListener("pointerdown", unlockMainBgm);
+                document.removeEventListener("keydown", unlockMainBgm);
+            }
+
+            document.addEventListener("pointerdown", unlockMainBgm);
+            document.addEventListener("keydown", unlockMainBgm);
+        });
+    </script>
+</body>
+
+</html>
